@@ -1,0 +1,478 @@
+{
+  "media": {
+    "input": "media",
+    "output": "/media"
+  },
+  "content": [
+    {
+      "name": "home",
+      "label": "Дом в Боженинове",
+      "type": "file",
+      "path": "content.json",
+      "fields": [
+        {
+          "name": "logo",
+          "label": "Главная · Текст вместо логотипа (оставьте пустым для исходного знака)",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "label": "Главная · Основной цвет",
+          "type": "string"
+        },
+        {
+          "name": "direct",
+          "label": "Контакты · Прямой контакт · https:// или tel:+7…",
+          "type": "string"
+        },
+        {
+          "name": "directLabel",
+          "label": "Контакты · Кнопка прямой связи",
+          "type": "string"
+        },
+        {
+          "name": "directNote",
+          "label": "Контакты · Подсказка при прямой связи",
+          "type": "text"
+        },
+        {
+          "name": "pageTitle",
+          "label": "Главная · Заголовок вкладки",
+          "type": "string"
+        },
+        {
+          "name": "cover",
+          "label": "Главная · Обложка",
+          "type": "image"
+        },
+        {
+          "name": "bath",
+          "label": "Баня · Баня · фото",
+          "type": "image"
+        },
+        {
+          "name": "f0_0",
+          "label": "Главная · Проживание",
+          "type": "string"
+        },
+        {
+          "name": "f0_1",
+          "label": "Главная · Баня",
+          "type": "string"
+        },
+        {
+          "name": "f0_2",
+          "label": "Главная · Участок",
+          "type": "string"
+        },
+        {
+          "name": "f0_3",
+          "label": "Главная · Цены",
+          "type": "string"
+        },
+        {
+          "name": "f0_4",
+          "label": "Главная · Как добраться",
+          "type": "string"
+        },
+        {
+          "name": "f0_5",
+          "label": "Главная · Контакты",
+          "type": "string"
+        },
+        {
+          "name": "f0_6",
+          "label": "Главная · Тульская область, село Божениново",
+          "type": "string"
+        },
+        {
+          "name": "f0_7",
+          "label": "Главная · ДОМ, В КОТОРОМ\nТЕПЛО",
+          "type": "text"
+        },
+        {
+          "name": "f0_8",
+          "label": "Главная · Аренда загородного дома с баней на дров",
+          "type": "text"
+        },
+        {
+          "name": "f0_9",
+          "label": "Главная · Обложка — визуализация",
+          "type": "string"
+        },
+        {
+          "name": "f0_10",
+          "label": "Главная · Визуализация",
+          "type": "string"
+        },
+        {
+          "name": "f0_11",
+          "label": "Главная · Три этажа",
+          "type": "string"
+        },
+        {
+          "name": "f0_12",
+          "label": "Главная · Русская баня",
+          "type": "string"
+        },
+        {
+          "name": "f0_13",
+          "label": "Главная · 40 соток",
+          "type": "string"
+        },
+        {
+          "name": "f0_14",
+          "label": "Главная · Беседка и мангал",
+          "type": "string"
+        },
+        {
+          "name": "f0_15",
+          "label": "Главная · Тепло · село Божениново, Тульская облас",
+          "type": "string"
+        },
+        {
+          "name": "f1_0",
+          "label": "Баня · Русская баня на дровах",
+          "type": "string"
+        },
+        {
+          "name": "f1_1",
+          "label": "Баня · Баня стоит отдельно. Из парной можно пр",
+          "type": "text"
+        },
+        {
+          "name": "f1_2",
+          "label": "Баня · Скажите Марии, к какому часу подготовит",
+          "type": "text"
+        },
+        {
+          "name": "f1_3",
+          "label": "Баня · Иллюстрация к разделу о бане",
+          "type": "string"
+        },
+        {
+          "name": "f1_4",
+          "label": "Баня · О бане в MAX",
+          "type": "string"
+        },
+        {
+          "name": "f1_4link",
+          "label": "Баня · Ссылка · О бане в MAX",
+          "type": "string"
+        },
+        {
+          "name": "f1_5",
+          "label": "Баня · Видео с участка",
+          "type": "string"
+        },
+        {
+          "name": "f1_5link",
+          "label": "Баня · Ссылка · Видео с участка",
+          "type": "string"
+        },
+        {
+          "name": "f2_0",
+          "label": "Дом · Проживание",
+          "type": "string"
+        },
+        {
+          "name": "f3_0",
+          "label": "Участок · Участок",
+          "type": "string"
+        },
+        {
+          "name": "f3_1",
+          "label": "Участок · На 40 сотках хватит места и для игр на ",
+          "type": "text"
+        },
+        {
+          "name": "f3_2",
+          "label": "Участок · Пока взрослые готовят ужин, дети могут ",
+          "type": "text"
+        },
+        {
+          "name": "f3_3",
+          "label": "Участок · Под крышей стоят стол и скамейки. Рядом",
+          "type": "text"
+        },
+        {
+          "name": "f3_4",
+          "label": "Участок · Машину можно оставить во дворе. Если ед",
+          "type": "text"
+        },
+        {
+          "name": "f3_5",
+          "label": "Участок · Простор для игр",
+          "type": "string"
+        },
+        {
+          "name": "f3_6",
+          "label": "Участок · Крытая беседка",
+          "type": "string"
+        },
+        {
+          "name": "f3_7",
+          "label": "Участок · Парковка на участке",
+          "type": "string"
+        },
+        {
+          "name": "f4_0",
+          "label": "Цены · Стоимость аренды",
+          "type": "string"
+        },
+        {
+          "name": "f4_1",
+          "label": "Цены · Напишите Марии, на какие даты хотите пр",
+          "type": "text"
+        },
+        {
+          "name": "f4_2",
+          "label": "Цены · Дом в будни",
+          "type": "string"
+        },
+        {
+          "name": "f4_3",
+          "label": "Цены · Дом в будни — значение",
+          "type": "string"
+        },
+        {
+          "name": "f4_4",
+          "label": "Цены · Дом в выходные",
+          "type": "string"
+        },
+        {
+          "name": "f4_5",
+          "label": "Цены · Дом в выходные — значение",
+          "type": "string"
+        },
+        {
+          "name": "f4_6",
+          "label": "Цены · Баня на дровах",
+          "type": "string"
+        },
+        {
+          "name": "f4_7",
+          "label": "Цены · Баня на дровах — значение",
+          "type": "string"
+        },
+        {
+          "name": "f4_8",
+          "label": "Цены · Мангал, шампуры и дрова",
+          "type": "string"
+        },
+        {
+          "name": "f4_9",
+          "label": "Цены · Мангал, шампуры и дрова — значение",
+          "type": "string"
+        },
+        {
+          "name": "f4_10",
+          "label": "Цены · Залог",
+          "type": "string"
+        },
+        {
+          "name": "f4_11",
+          "label": "Цены · Залог — значение",
+          "type": "string"
+        },
+        {
+          "name": "f5_0",
+          "label": "Адрес · Как добраться",
+          "type": "string"
+        },
+        {
+          "name": "f5_1",
+          "label": "Адрес · Дом находится в селе Божениново Тульско",
+          "type": "text"
+        },
+        {
+          "name": "f5_2",
+          "label": "Адрес · От Алексина",
+          "type": "string"
+        },
+        {
+          "name": "f5_3",
+          "label": "Адрес · От Алексина — значение",
+          "type": "string"
+        },
+        {
+          "name": "f5_4",
+          "label": "Адрес · От Тулы",
+          "type": "string"
+        },
+        {
+          "name": "f5_5",
+          "label": "Адрес · От Тулы — значение",
+          "type": "string"
+        },
+        {
+          "name": "f5_6",
+          "label": "Адрес · От Москвы",
+          "type": "string"
+        },
+        {
+          "name": "f5_7",
+          "label": "Адрес · От Москвы — значение",
+          "type": "string"
+        },
+        {
+          "name": "f5_8",
+          "label": "Адрес · Открыть Яндекс Карты",
+          "type": "string"
+        },
+        {
+          "name": "f5_8link",
+          "label": "Адрес · Ссылка · Открыть Яндекс Карты",
+          "type": "string"
+        },
+        {
+          "name": "f6_0",
+          "label": "Контакты · Связь с хозяйкой",
+          "type": "string"
+        },
+        {
+          "name": "f6_1",
+          "label": "Контакты · Мария ведёт канал «Дом в котором тепло»",
+          "type": "text"
+        },
+        {
+          "name": "f6_2",
+          "label": "Контакты · Выберите даты и число гостей, чтобы под",
+          "type": "text"
+        },
+        {
+          "name": "f6_3",
+          "label": "Контакты · На втором этаже две отдельные комнаты. ",
+          "type": "text"
+        },
+        {
+          "name": "f6_4",
+          "label": "Контакты · Скопируйте запрос с сайта и отправьте е",
+          "type": "text"
+        },
+        {
+          "name": "f6_5",
+          "label": "Контакты · Сколько стоит аренда?",
+          "type": "string"
+        },
+        {
+          "name": "f6_6",
+          "label": "Контакты · Где разместятся гости?",
+          "type": "string"
+        },
+        {
+          "name": "f6_7",
+          "label": "Контакты · Как подтвердить бронь?",
+          "type": "string"
+        },
+        {
+          "name": "f6_8",
+          "label": "Контакты · Канал дома в MAX",
+          "type": "string"
+        },
+        {
+          "name": "f6_8link",
+          "label": "Контакты · Ссылка · Канал дома в MAX",
+          "type": "string"
+        },
+        {
+          "name": "f6_9",
+          "label": "Контакты · Запрос стоимости",
+          "type": "string"
+        },
+        {
+          "name": "f6_10",
+          "label": "Контакты · Цену и доступность уточняет Мария. Скоп",
+          "type": "text"
+        },
+        {
+          "name": "title0",
+          "label": "Дом · Первый этаж",
+          "type": "string"
+        },
+        {
+          "name": "desc0",
+          "label": "Дом · Первый этаж · описание",
+          "type": "text"
+        },
+        {
+          "name": "gallery0",
+          "label": "Дом · Первый этаж · фотографии",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "image",
+              "label": "Фото",
+              "type": "image",
+              "required": true
+            },
+            {
+              "name": "caption",
+              "label": "Подпись",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "title1",
+          "label": "Дом · Второй этаж",
+          "type": "string"
+        },
+        {
+          "name": "desc1",
+          "label": "Дом · Второй этаж · описание",
+          "type": "text"
+        },
+        {
+          "name": "gallery1",
+          "label": "Дом · Второй этаж · фотографии",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "image",
+              "label": "Фото",
+              "type": "image",
+              "required": true
+            },
+            {
+              "name": "caption",
+              "label": "Подпись",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "title2",
+          "label": "Дом · Третий этаж",
+          "type": "string"
+        },
+        {
+          "name": "desc2",
+          "label": "Дом · Третий этаж · описание",
+          "type": "text"
+        },
+        {
+          "name": "gallery2",
+          "label": "Дом · Третий этаж · фотографии",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "image",
+              "label": "Фото",
+              "type": "image",
+              "required": true
+            },
+            {
+              "name": "caption",
+              "label": "Подпись",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

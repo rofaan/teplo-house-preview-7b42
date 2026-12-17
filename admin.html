@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Тепло · Редактор</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153a30;background:#eeefea;font:16px/1.45 system-ui}header,nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{padding:14px 20px;background:#063f31;color:white}header strong{margin-right:auto;font-size:21px}button,a,.file{display:inline-block;background:white;color:#114638;padding:10px 15px;border:none;border-radius:8px;cursor:pointer;font:inherit;text-decoration:none}button:hover,a:hover,.file:hover{background:#e1eee6}button:disabled{opacity:.35}nav{padding:14px 20px}nav [aria-pressed=true],.primary{background:#086044;color:white}.primary:hover{background:#084535}main{display:grid;grid-template-columns:clamp(340px,31vw,510px) 1fr;height:calc(100dvh - 146px);gap:14px;padding:0 16px 14px}aside,iframe{background:#fff;border-radius:12px;border:0;width:100%;height:100%}aside{padding:20px;overflow:auto}iframe{display:block}input,textarea{width:100%;padding:11px;border:1px solid #aebeb6;border-radius:7px;display:block;font:inherit;color:#132f27;margin:6px 0 18px}textarea{resize:vertical;min-height:110px}label,small{font-size:14px}h2{margin:0 0 12px}.file,.row button{background:#e8efeb;margin:6px 0 12px}.file input{display:none}img{display:block;width:100%;height:155px;object-fit:contain;background:#f2f4ee;border-radius:7px}article{padding:14px 0;border-bottom:1px solid #deded5}dialog{border:none;border-radius:15px;max-width:min(95vw,530px);padding:26px;color:inherit}dialog::backdrop{background:#001d18ad}#mobile{display:none}#state{font-size:13px;margin-right:8px}li{margin:12px 0}
+@media(max-width:850px){main{display:block;height:auto;padding:0 10px 12px}aside{height:auto}iframe{display:none;height:76dvh}.preview iframe{display:block}.preview aside{display:none}#mobile{display:block}header,nav{padding:12px}header strong{font-size:17px}button,a{font-size:14px;padding:8px}#state{width:100%;order:4}}
+</style>
+<header><strong>Тепло / Редактор</strong><span id="state">Загрузка…</span><button id="mobile">Предпросмотр</button><button id="reset">Сбросить</button><button id="publish">Публикация</button></header>
+<nav id="tabs"></nav><main><aside id="panel"></aside><iframe title="Предпросмотр сайта" id="view"></iframe></main>
+<dialog id="publishBox"><h2>Публикация сайта</h2><p>Черновик виден только в этом браузере. Для обновления сайта нужен доступ к репозиторию владельца. Все опубликованные данные будут общедоступны.</p>
+<ol><li><button class="primary" id="save">Скачать content.json</button></li><li><a style="text-decoration:underline" target="_blank" rel="noopener" href="https://github.com/rofaan/teplo-house-preview-7b42/upload/main">Открыть загрузку на GitHub ↗</a></li><li>Перетащите скачанный файл на страницу. Проверьте, что имя именно <b>content.json</b> без цифр в скобках. Нажмите <b>Commit changes</b> внизу.</li><li>Через пару минут <a href="./" target="_blank" style="text-decoration:underline">проверьте сайт ↗</a>. Если доступа нет, передайте файл владельцу сайта.</li></ol><button onclick="this.closest('dialog').close()">Закрыть</button></dialog>
+<script>
+const $=id=>document.getElementById(id),frame=$('view'),panel=$('panel'),key='teploDraft1';
+let data,original,schema,active='Цены',timer,loaded=false;
+const db=new Promise((yes,no)=>{let r=indexedDB.open('teplo',1);r.onupgradeneeded=()=>r.result.createObjectStore('editor');r.onerror=no;r.onsuccess=()=>yes(r.result)});
+async function cache(v){let d=await db;return new Promise((ok,err)=>{let t=d.transaction('editor','readwrite'),s=t.objectStore('editor'),r=v===null?s.delete(key):v?s.put(v,key):s.get(key);t.oncomplete=()=>ok(r.result);t.onabort=err})}
+function paint(scroll=false){
+if(!loaded)return;
+let el=document.activeElement;let idx=el.closest('[data-floor]')?.dataset.floor;frame.contentWindow.postMessage({...data,focusFloor:idx===undefined?-1:Number(idx)},location.origin);
+if(scroll)setTimeout(()=>{let id={'Цены':'rates','Дом':'home','Баня':'bath','Участок':'area','Главная':'top','Контакты':'contacts','Адрес':'road'}[active];frame.contentDocument?.getElementById(id)?.scrollIntoView({behavior:'instant'})},220)
+}
+function changed(){clearTimeout(timer);$('state').textContent='Сохранение…';timer=setTimeout(async()=>{paint();try{await cache(data);$('state').textContent='Черновик сохранён в браузере'}catch{$('state').textContent='Скачайте файл — память браузера недоступна'}},230)}
+function node(tag,text){let e=document.createElement(tag);e.textContent=text;return e}
+function action(text,fn){let e=node('button',text);e.onclick=fn;return e}
+function input(label,value,set,long=false){let l=node('label',label),i=document.createElement(long?'textarea':'input');i.value=value||'';i.oninput=()=>{set(i.value);changed()};l.append(i);return l}
+function photo(url,set,title){
+let box=node('div','');if(url){let im=new Image();im.src=url.replace(/^\//,'');box.append(im)}
+let l=node('label',title),i=document.createElement('input');l.className='file';i.type='file';i.accept='image/png,image/jpeg,image/webp';i.onchange=async()=>{
+if(!i.files[0])return;try{let im=await createImageBitmap(i.files[0]),c=document.createElement('canvas'),s=Math.min(1,1800/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();set(c.toDataURL('image/webp',.86));render(false);changed()}catch{alert('Выберите фото JPG, PNG или WebP.')}};l.append(i);box.append(l);return box
+}
+function render(scroll=true){
+let y=scroll?0:panel.scrollTop;panel.replaceChildren(node('h2',active));
+for(let t of $('tabs').children)t.setAttribute('aria-pressed',t.textContent===active);
+if(active==='Цены')panel.append(node('p','Пишите сумму вместе с валютой и периодом, например «… ₽ за сутки». Если цена неизвестна, оставьте «По запросу».'));
+for(let [k,f] of Object.entries(schema)){
+if(f.group!==active)continue;
+if(f.type==='image'){panel.append(node('h3',f.label),photo(data[k],v=>data[k]=v,'Заменить фото'));continue}
+if(f.type!=='gallery'){let control=input(f.label,data[k],v=>data[k]=v,f.type==='text');if(k==='color'){control.firstElementChild.type='color';control.firstElementChild.style.height='52px'}if(/^desc|^title/.test(k))control.dataset.floor=k.slice(-1);panel.append(control);continue}
+let list=data[k];panel.append(node('h3',f.label));
+list.forEach((item,i)=>{let box=node('article',''),row=node('div','');box.dataset.floor=k.slice(-1);row.className='row';
+box.append(photo(item.image,v=>item.image=v,'Заменить'),input('Подпись',item.caption,v=>item.caption=v));
+for(let [label,delta] of [['Выше',-1],['Ниже',1],['Удалить',0]]){let btn=action(label,()=>{if(delta){list.splice(i+delta,0,list.splice(i,1)[0])}else if(confirm('Удалить фото из черновика?'))list.splice(i,1);else return;render(false);changed()});btn.disabled=delta?!list[i+delta]:list.length<2;row.append(btn)}box.append(row);panel.append(box)});
+panel.append(photo('',v=>list.push({image:v,caption:''}),'Добавить снимок'))
+}
+panel.scrollTop=y;paint(scroll)
+}
+$('publish').onclick=()=>$('publishBox').showModal();
+$('save').onclick=()=>{let file=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});if(file.size>24000000)return alert('Уменьшите число фотографий. Файл больше 24 МБ.');let a=document.createElement('a');a.download='content.json';a.href=URL.createObjectURL(file);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)};
+$('reset').onclick=async()=>{if(!confirm('Стереть местный черновик и загрузить опубликованную версию?'))return;clearTimeout(timer);await cache(null).catch(()=>{});location.reload()};
+$('mobile').onclick=()=>{$('mobile').textContent=document.body.classList.toggle('preview')?'Редактировать':'Предпросмотр';paint(true)};
+(async()=>{[original,schema]=await Promise.all(['content','schema'].map(x=>fetch(x+'.json',{cache:'no-store'}).then(r=>r.json())));
+let draft=await cache().catch(()=>null);data=draft||structuredClone(original);
+$('state').textContent=draft?'Открыт местный черновик':'Изменения видны только вам';
+for(let g of ['Цены','Главная','Баня','Дом','Участок','Адрес','Контакты'])$('tabs').append(action(g,()=>{active=g;document.body.classList.remove('preview');$('mobile').textContent='Предпросмотр';render()}));
+frame.onload=()=>{loaded=true;paint(true)};frame.src='./?preview';render()
+})().catch(()=>{$('state').textContent='Ошибка загрузки. Обновите страницу.'})
+</script>
